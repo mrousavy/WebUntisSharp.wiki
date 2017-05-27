@@ -5,7 +5,9 @@
 This page will cover all calls you can make to the WebUntis server, and all responses you will get.
 
 ### Login
-Create a new session and login with given credentials
+Create a new session and login with given credentials.
+
+**You will _not_ need to login manually, the Constructors will take care of this.**
 
 ```C#
 await untis.Login(
@@ -19,6 +21,8 @@ await untis.Login(
 Logout/End the current Session.
 
 An application should always logout as soon as possible to free system resources on the server.
+
+**You do _not_ have to manually logout, when using a `using`-block or calling the `Dispose()` method.**
 
 ```C#
 await untis.Logout();
