@@ -8,7 +8,11 @@ This page will cover all calls you can make to the WebUntis server, and all resp
 Create a new session and login with given credentials
 
 ```C#
-await untis.Login("username", "password", "ANDROID");
+await untis.Login(
+    string user, // Username for the WebUntis account
+    string password, // Password for the WebUntis account
+    string client // The Client (e.g. "ANDROID")
+);
 ```
 
 ### Logout
@@ -58,7 +62,9 @@ string gender;
 Get a List of all Classes
 
 ```C#
-List<Class> classes = await untis.GetClasses("schoolyearId");
+List<Class> classes = await untis.GetClasses(
+    string schoolyearId // The ID of the school year to query Classes
+);
 ```
 
 The `Class` class:
@@ -205,7 +211,12 @@ long endDate;
 Get a Timetable for a given Element
 
 ```C#
-TimetableResult timetable = await untis.GetTimetableForElement(int elementId, int elementType, long startDate, long endDate);
+TimetableResult timetable = await untis.GetTimetableForElement(
+    int elementId, // The ID of the Element
+    int elementType, // The type of the Element (1 = klasse, 2 = teacher, 3 = subject, 4 = room, 5 = student)
+    long startDate, // The Start Date of the Timetable
+    long endDate // The End Date of the Timetable
+);
 ```
 
 The `TimetableResult` class:
@@ -235,14 +246,23 @@ System.DateTime importTime = await untis.GetLastImportTime();
 Get the ID of a Person by Parameters
 
 ```C#
-int personId = await untis.GetPersonId(int personType, string surname, string forename, int birthdata);
+int personId = await untis.GetPersonId(
+    int personType, // The Type of Person | 2 = Teacher, 5 = Student
+    string surname, // The Surname of the Person to query
+    string forename, // The Forename of the Person to query
+    int birthdata // The Birthdata of the Person (Default is 0)
+);
 ```
 
 ### GetSubstitution
 Get Substitutions
 
 ```C#
-Substitution[] substitutions = await untis.GetSubstitution(long startDate, long endDate, int departmentId = 0);
+Substitution[] substitutions = await untis.GetSubstitution(
+    long startDate, // The Begin Date of the Substitutions to filter
+    long endDate, // The End Date of the Substitutions to filter
+    int departmentId = 0 // The ID of the Department (default = 0)
+);
 ```
 
 The `Substitution` class:
@@ -279,7 +299,10 @@ int endTime;
 Get ClassregEvents
 
 ```C#
-Event[] events = await untis.GetClassRegEvents(long startDate, long endDate);
+Event[] events = await untis.GetClassRegEvents(
+    long startDate, // The Begin Date of the ClassregEvents to filter
+    long endDate // The End Date of the ClassregEvents to filter
+);
 ```
 
 The `Event` class:
@@ -297,7 +320,11 @@ string text;
 Get Exams
 
 ```C#
-Exam[] exams = await untis.GetExams(long startDate, long endDate, int examTypeId);
+Exam[] exams = await untis.GetExams(
+    long startDate, // The Begin Date of the ClassregEvents to filter
+    long endDate, // The End Date of the ClassregEvents to filter
+    int examTypeId // The Exam Type ID
+);
 ```
 
 The `Exam` class:
