@@ -13,7 +13,7 @@ To use WebUntisSharp, you have to import the Library (`WebUntisSharp.dll`) in yo
       * [WebUntisSharp is also available on NuGet!](https://www.nuget.org/packages/WebUntisSharp) Install by typing `Install-Package WebUntisSharp` in NuGet Package Manager Console. (Or search for `WebUntisSharp` on NuGet Package Manager)
 
    + Manually
-      1. [Download the latest Library (.dll)](https://github.com/mrousavy/WebUntisSharp/releases/download/1.0.0.2/WebUntisSharp.dll)
+      1. [Download the latest Library (.dll)](https://github.com/mrousavy/WebUntisSharp/releases/download/1.0.0.3/WebUntisSharp.dll)
       2. Add the .dll to your Project (Right click `References` in the Project Tree View, click `Add References` and `Browse` to the `.dll` File)
 
 ### 2. Use namespace
