@@ -2,6 +2,8 @@
 
 **Welcome to the WebUntisSharp wiki.**
 
+This page will cover all the basics of this library and how to generally use everything but requests.
+
 Take a look at all [Requests and Responses](https://github.com/mrousavy/WebUntisSharp/wiki/Requests-and-Responses), or at the official [JSON PDF](https://github.com/mrousavy/WebUntisSharp/raw/master/Resources/WebUntis_JSON_API.pdf).
 
 ## Import WebUntisSharp
