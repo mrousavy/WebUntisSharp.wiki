@@ -6,6 +6,8 @@ This page will cover all calls you can make to the WebUntis server, and all resp
 
 Take a look at all [Requests and Responses](https://github.com/mrousavy/WebUntisSharp/wiki/Requests-and-Responses), or at the official [JSON PDF](https://github.com/mrousavy/WebUntisSharp/raw/master/Resources/WebUntis_JSON_API.pdf).
 
+# Requests & Responses
+
 ### Login
 Create a new session and login with given credentials.
 
