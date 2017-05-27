@@ -37,7 +37,23 @@ WebUntis untis = await WebUntis.New("mrousavy", "password123", "http://<SERVER>/
 Do not use the Synchronous call when you're dealing with User Interface, as the synchronous call will completely block the thread it is called from until it logged in.
 
 ### 4. Send your requests
-Find out what requests you have to send and what response you get [here]().
+Don't forget to dispose the session after you've sent all needed requests.
+
++ `using`-block
+```C#
+using(WebUntis untis = await WebUntis.New(user, pw, server)) {
+    // WebUntis calls go here
+} // WebUntis session has ended and disposed here
+```
+
++ `Dispose()` call
+```C#
+WebUntis untis = await WebUntis.New(user, pw, server);
+// WebUntis calls go here
+untis.Dispose();
+```
+
+Find out what requests you have to send and what response you get [here](https://github.com/mrousavy/WebUntisSharp/wiki/Requests-and-Responses).
 
 
 Thanks for using **WebUntisSharp**!
