@@ -223,3 +223,108 @@ string code;
 string lstext;
 string statflags;
 ```
+
+### GetLastImportTime
+Get the last import time
+
+```C#
+System.DateTime importTime = await untis.GetLastImportTime();
+```
+
+### GetPersonId
+Get the ID of a Person by Parameters
+
+```C#
+int personId = await untis.GetPersonId(int personType, string surname, string forename, int birthdata);
+```
+
+### GetSubstitution
+Get Substitutions
+
+```C#
+Substitution[] substitutions = await untis.GetSubstitution(long startDate, long endDate, int departmentId = 0);
+```
+
+The `Substitution` class:
+```C#
+//type of substitution:
+//cancel = cancellation | subst = teacher substitution | add = additional period | shift = shifted period | rmchg = room change
+string type;
+ID id;
+long date;
+long startTime;
+long endTime;
+int[] kl;
+int[] te;
+int[] su;
+int[] ro;
+int[] txt;
+Reschedule reschedule;
+```
+
+The `ID` class:
+```C#
+int id;
+int orgid;
+```
+
+The `Reschedule` class:
+```C#
+int date;
+int startTime;
+int endTime;
+```
+
+### GetClassRegEvents
+Get ClassregEvents
+
+```C#
+Event[] events = await untis.GetClassRegEvents(long startDate, long endDate);
+```
+
+The `Event` class:
+```C#
+string studentid;
+string surname;
+string forname;
+long date;
+string subject;
+string reason;
+string text;
+```
+
+### GetExams
+Get Exams
+
+```C#
+Exam[] exams = await untis.GetExams(long startDate, long endDate, int examTypeId);
+```
+
+The `Exam` class:
+```C#
+int[] classes;
+int[] teachers;
+int[] students;
+int subject;
+long date;
+long startTime;
+long endTime;
+```
+
+### GetExamTypes
+Get Exams Types **(Not yet implemented)**
+
+```C#
+Exam[] exams = await untis.GetExamTypes();
+```
+
+The `Exam` class:
+```C#
+int[] classes;
+int[] teachers;
+int[] students;
+int subject;
+long date;
+long startTime;
+long endTime;
+```
