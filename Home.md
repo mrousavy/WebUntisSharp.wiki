@@ -2,6 +2,8 @@
 
 **Welcome to the WebUntisSharp wiki.**
 
+Take a look at all [Requests and Responses](https://github.com/mrousavy/WebUntisSharp/wiki/Requests-and-Responses), or at the official [JSON PDF](https://github.com/mrousavy/WebUntisSharp/raw/master/Resources/WebUntis_JSON_API.pdf).
+
 ## Import WebUntisSharp
 ### 1. Add Binaries
 To use WebUntisSharp, you have to import the Library (`WebUntisSharp.dll`) in your existing _.NET Project_.
