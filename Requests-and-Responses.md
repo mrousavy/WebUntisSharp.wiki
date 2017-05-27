@@ -70,3 +70,156 @@ string foreColor;
 string backColor;
 int did;
 ```
+
+### GetSubjects
+Get a List of all Subjects
+
+```C#
+List<Subject> subjects = await untis.GetSubjects();
+```
+
+The `Subject` class:
+```C#
+int id;
+string name;
+string longName;
+string foreColor;
+string backColor;
+```
+
+### GetRooms
+Get a List of all Rooms
+
+```C#
+List<Room> rooms = await untis.GetRooms();
+```
+
+The `Subject` class:
+```C#
+int id;
+string name;
+string longName;
+string foreColor;
+string backColor;
+```
+
+### GetDepartments
+Get a List of all Departments
+
+```C#
+List<Department> departments = await untis.GetDepartments();
+```
+
+The `Department` class:
+```C#
+int id;
+string name;
+string longName;
+```
+
+### GetHolidays
+Get a List of all Holidays
+
+```C#
+List<Holiday> holidays = await untis.GetHolidays();
+```
+
+The `Holiday` class:
+```C#
+int id;
+string name;
+string longName;
+long startDate;
+long endDate;
+```
+
+### GetTimegrid
+Get the current Timegrid
+
+```C#
+Timegrid timegrid = await untis.GetTimegrid();
+```
+
+The `Timegrid` class:
+```C#
+int day; // day of the week, 1 = sunday, 2 = monday, .. 7 = saturday
+TimeUnit[] timeUnits;
+```
+
+The `TimeUnit` class:
+```C#
+long startTime;
+long endTime;
+```
+
+### GetStatusData
+Get the StatusData
+
+```C#
+StatusData statusData = await untis.GetStatusData();
+```
+
+The `StatusData` class:
+```C#
+KeyValuePair<string, Colors> lstypes;
+KeyValuePair<string, Colors> codes;
+```
+
+The `Colors` class:
+```C#
+string foreColor;
+string backColor;
+```
+
+### GetSchoolyear
+Get the current Schoolyear
+
+```C#
+Schoolyear schoolyear = await untis.GetSchoolyear();
+```
+
+The `Schoolyear` class:
+```C#
+int id;
+string name;
+long startDate;
+long endDate;
+```
+
+### GetSchoolyears
+Get all Schoolyears
+
+```C#
+List<Schoolyear> schoolyears = await untis.GetSchoolyears();
+```
+
+The `Schoolyear` class:
+```C#
+int id;
+string name;
+long startDate;
+long endDate;
+```
+
+### GetTimetableForElement
+Get a Timetable for a given Element
+
+```C#
+TimetableResult timetable = await untis.GetTimetableForElement(int elementId, int elementType, long startDate, long endDate);
+```
+
+The `TimetableResult` class:
+```C#
+int id;
+long date;
+long startTime;
+long endTime;
+int[] kl;
+int[] te;
+int[] su;
+int[] ro;
+string lstype;
+string code;
+string lstext;
+string statflags;
+```
