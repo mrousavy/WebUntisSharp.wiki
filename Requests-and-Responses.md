@@ -8,6 +8,9 @@ Take a look at all [Requests and Responses](https://github.com/mrousavy/WebUntis
 
 # Requests & Responses
 
+### Create Session
+**To use these Requests you have to have a session already created. See the [home page](https://github.com/mrousavy/WebUntisSharp/wiki) for info on creating a new session.**
+
 ### Login
 Create a new session and login with given credentials.
 
