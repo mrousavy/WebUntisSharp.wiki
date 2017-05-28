@@ -348,10 +348,13 @@ int subject;
 long date;
 long startTime;
 long endTime;
+string name;
+string longName;
+bool showInTimetable;
 ```
 
 ### GetExamTypes
-Get Exams Types **(Not yet implemented)**
+Get Exams Types
 
 ```C#
 Exam[] exams = await untis.GetExamTypes();
@@ -366,4 +369,7 @@ int subject;
 long date;
 long startTime;
 long endTime;
+string name;
+string longName;
+bool showInTimetable;
 ```
