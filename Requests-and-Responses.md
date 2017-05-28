@@ -70,7 +70,7 @@ string gender;
 ```
 
 ### GetClasses
-Get a List of all Classes
+Get list of base classes for schoolyear
 
 ```C#
 List<Class> classes = await untis.GetClasses(
@@ -170,7 +170,7 @@ long endTime;
 ```
 
 ### GetStatusData
-Get the StatusData
+Information about lesson types and period codes and their colors
 
 ```C#
 StatusData statusData = await untis.GetStatusData();
@@ -189,7 +189,7 @@ string backColor;
 ```
 
 ### GetSchoolyear
-Get the current Schoolyear
+Get data for the current schoolyear
 
 ```C#
 Schoolyear schoolyear = await untis.GetSchoolyear();
@@ -204,7 +204,7 @@ long endDate;
 ```
 
 ### GetSchoolyears
-Get all Schoolyears
+Get a list of all available schoolyears
 
 ```C#
 List<Schoolyear> schoolyears = await untis.GetSchoolyears();
@@ -223,38 +223,40 @@ Get a Timetable for a given Element
 
 ```C#
 TimetableResult timetable = await untis.GetTimetableForElement(
-    int elementId, // The ID of the Element
-    int elementType, // The type of the Element (1 = klasse, 2 = teacher, 3 = subject, 4 = room, 5 = student)
-    long startDate, // The Start Date of the Timetable
-    long endDate // The End Date of the Timetable
+    int elementId, // The ID of the Element (e.g. with elementType 2 (=teacher), the teacher's ID)
+    int elementType, // The type of the Element (1 = class, 2 = teacher, 3 = subject, 4 = room, 5 = student)
+    long startDate, // The Start Date of the Timetable (default: current)
+    long endDate // The End Date of the Timetable (default: current)
 );
 ```
 
 The `TimetableResult` class:
 ```C#
-int id;
+int id; // ID of period
 long date;
 long startTime;
 long endTime;
-int[] kl;
-int[] te;
-int[] su;
-int[] ro;
-string lstype;
-string code;
-string lstext;
-string statflags;
+int[] kl; // array of classes ids
+int[] te; // array of teacher ids
+int[] su; // array of subject ids
+int[] ro; // array of room ids
+string lstype; // „ls“ (lesson) | „oh“ (office hour) | „sb“ (standby) | „bs“ (break supervision) | „ex“
+(examination) - omitted only if lesson
+string code; // „“ | „cancelled“ | „irregular“
+omitted if empty
+string lstext; // text of the lesson, omitted if empty
+string statflags; // statistical flags of the lesson, omitted if empty
 ```
 
 ### GetLastImportTime
-Get the last import time
+Import time of the last lesson/timetable or substitution import from Untis
 
 ```C#
 System.DateTime importTime = await untis.GetLastImportTime();
 ```
 
 ### GetPersonId
-Get the ID of a Person by Parameters
+Get Id of the person (teacher or student) by name
 
 ```C#
 int personId = await untis.GetPersonId(
@@ -266,7 +268,7 @@ int personId = await untis.GetPersonId(
 ```
 
 ### GetSubstitution
-Get Substitutions
+Request substitutions for the given date range
 
 ```C#
 Substitution[] substitutions = await untis.GetSubstitution(
@@ -307,7 +309,7 @@ int endTime;
 ```
 
 ### GetClassRegEvents
-Get ClassregEvents
+Request classregevents for the given date range
 
 ```C#
 Event[] events = await untis.GetClassRegEvents(
