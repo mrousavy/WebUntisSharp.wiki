@@ -240,9 +240,9 @@ int[] kl; // array of classes ids
 int[] te; // array of teacher ids
 int[] su; // array of subject ids
 int[] ro; // array of room ids
-string lstype; // „ls“ (lesson) | „oh“ (office hour) | „sb“ (standby) | „bs“ (break supervision) | „ex“ (examination) - omitted only if lesson
-string code; // „“ | „cancelled“ | „irregular“
-omitted if empty
+string lstype; // „ls“ (lesson) | „oh“ (office hour) | „sb“ (standby) | „bs“ (break supervision) | „ex“ (examination) -
+ omitted only if lesson
+string code; // „“ | „cancelled“ | „irregular“ omitted if empty
 string lstext; // text of the lesson, omitted if empty
 string statflags; // statistical flags of the lesson, omitted if empty
 ```
